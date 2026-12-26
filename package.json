@@ -1,0 +1,15 @@
+{
+  "name": "wandian-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "玩点 PLAYDOT — 纯静态、可免费部署到 Cloudflare Pages 的小游戏合集",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

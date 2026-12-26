@@ -1,0 +1,18 @@
+{
+  "name": "玩点 PLAYDOT",
+  "short_name": "玩点",
+  "description": "八款打开就玩的迷你游戏合集：2048、贪吃蛇、俄罗斯方块、扫雷、记忆翻牌、打砖块、五子棋、打地鼠。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EEF2EC",
+  "theme_color": "#2848FF",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

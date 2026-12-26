@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>玩点 PLAYDOT · 打开就玩的迷你游戏合集</title>
+  <meta name="description" content="玩点是一个免费、无广告的浏览器小游戏合集，收录 2048、贪吃蛇、俄罗斯方块、扫雷、记忆翻牌、打砖块、五子棋和打地鼠。无需注册，打开就玩，支持手机触控与键盘。">
+  <meta name="theme-color" content="#EEF2EC">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="玩点 PLAYDOT · 打开就玩的迷你游戏合集">
+  <meta property="og:description" content="八款经典小游戏，点开就能玩。没有广告，不用注册，手机和键盘都顺手。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="玩点 PLAYDOT">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="玩点 PLAYDOT：今天，来玩点什么？八款经典小游戏，打开就玩">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/wandian-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/game.css">
+  <link rel="stylesheet" href="assets/css/games.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav">
+      <a class="brand" href="#/">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="2.2" y="2.2" width="35.6" height="35.6" rx="11" fill="#2848FF" stroke="#141824" stroke-width="2.4"/>
+          <path d="M16 12.2 28.4 20 16 27.8Z" fill="#FFF9EC" stroke="#141824" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="31.2" cy="8.8" r="4.6" fill="#FF5B35" stroke="#141824" stroke-width="2"/>
+        </svg>
+        <span class="brand-word">玩点</span>
+        <span class="brand-en">PLAYDOT</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link nav-home-only" href="#/" data-scroll="library">游戏库</a>
+        <a class="nav-link nav-home-only" href="#/" data-scroll="recent">最近玩过</a>
+        <a class="nav-link nav-game-only" href="#/" data-scroll="library"><span data-icon="arrowLeft"></span>返回游戏库</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" title="音效开关">
+          <span class="sound-icon" aria-hidden="true"></span>
+          <span class="sound-label">音效</span>
+          <span class="sound-state">开</span>
+        </button>
+        <button class="btn btn--sm btn--orange nav-random nav-home-only" type="button" data-random>
+          <span data-icon="dice"></span><span>随机一局</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="boot-loading" aria-hidden="true">
+      <span class="boot-dot"></span><span class="boot-dot"></span><span class="boot-dot"></span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#/">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="2.2" y="2.2" width="35.6" height="35.6" rx="11" fill="#2848FF" stroke="#141824" stroke-width="2.4"/>
+            <path d="M16 12.2 28.4 20 16 27.8Z" fill="#FFF9EC" stroke="#141824" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="31.2" cy="8.8" r="4.6" fill="#FF5B35" stroke="#141824" stroke-width="2"/>
+          </svg>
+          <span class="brand-word">玩点</span>
+          <span class="brand-en">PLAYDOT</span>
+        </a>
+        <p>给无聊开个小口子。<br>八款小游戏，打开就玩。</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h2>随便逛逛</h2>
+          <a href="#/" data-scroll="library">全部游戏</a>
+          <a href="#/" data-scroll="recent">最近玩过</a>
+          <button type="button" data-random>随机来一局</button>
+        </div>
+        <div class="footer-col footer-col--note">
+          <h2>关于记录</h2>
+          <p>最高分和游玩记录只保存在当前浏览器里，不会上传到任何服务器。换个设备，重新开一局就好。</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 玩点 PLAYDOT</span>
+      <span>没有广告，没有登录，只有一点小乐趣。</span>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">「玩点」需要启用 JavaScript 才能运行小游戏，请在浏览器设置中开启后刷新页面。</div>
+  </noscript>
+</body>
+</html>
