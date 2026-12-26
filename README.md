@@ -2,6 +2,7 @@
 
 一个**纯前端、零依赖、零构建**的浏览器小游戏合集：8 款完整可玩的经典小游戏，统一的街机舞台外壳，桌面端与移动端都顺手，可直接免费部署到 **Cloudflare Pages**。
 
+- 在线地址：<https://game.axiom.qzz.io/>（Cloudflare Pages 托管，push 到 `main` 自动部署）
 - 设计方向：印刷海报 × 街机厅 —— 冷调纸底、墨线描边、硬投影、糖果撞色，8 张纯 CSS/SVG 手绘封面。
 - 技术栈：原生 HTML + CSS + ES Modules，**没有框架、没有打包器、没有后端、没有任何第三方运行时请求**。
 - 数据：最高分、最近游玩、音效偏好全部保存在浏览器 `localStorage`，不上传、不追踪。
@@ -112,11 +113,15 @@ wrangler pages deploy . --project-name=wandian-arcade
 2. 输入项目名，把整个项目文件夹拖入上传区域后部署。
 3. 上传整个文件夹即可（多出的 `README.md`、`tests/`、`scripts/` 不会影响运行）；若希望只上传站点文件，可新建一个目录，仅复制 `index.html`、`assets/`、`_headers`、`robots.txt`、`sitemap.xml`、`site.webmanifest` 后再上传。
 
-### 部署后建议修改的 3 处
+### 站点域名（已配置）
 
-1. **`sitemap.xml`**：把示例域名 `https://wandian-arcade.pages.dev/` 换成你的实际域名。
-2. **`robots.txt`**：同步替换 `Sitemap:` 一行里的域名。
-3. **`index.html`**：把 `og:image` 改为绝对地址，例如 `https://你的域名/assets/og-cover.png`（社交平台抓取更稳定）；如果使用了自定义域名，可顺便补上 `og:url`。
+站点当前使用自定义域名 `https://game.axiom.qzz.io/`，以下位置已经写好，无需再改：
+
+1. **`sitemap.xml`**：`<loc>` 为 `https://game.axiom.qzz.io/`。
+2. **`robots.txt`**：`Sitemap:` 指向 `https://game.axiom.qzz.io/sitemap.xml`。
+3. **`index.html`**：`<link rel="canonical">`、`og:url` 与 `og:image`（绝对地址 `https://game.axiom.qzz.io/assets/og-cover.png`）。
+
+以后如果更换域名，把这三处文件里的 `game.axiom.qzz.io` 全部替换成新域名即可（`grep -rl game.axiom.qzz.io index.html robots.txt sitemap.xml` 可一次找全）。
 
 **自定义域名**：进入 Pages 项目 → **Custom domains** → **Set up a custom domain**。域名托管在 Cloudflare 时会自动添加 DNS 记录；否则按提示添加 CNAME 指向 `<项目名>.pages.dev`。HTTPS 证书自动签发。
 
@@ -132,8 +137,8 @@ wrangler pages deploy . --project-name=wandian-arcade
 wandian-arcade/
 ├── index.html                  # 唯一 HTML 外壳：顶栏、页脚、<main> 挂载点、SEO / OG 元信息
 ├── _headers                    # Cloudflare Pages 响应头（缓存策略与安全头）
-├── robots.txt                  # 爬虫规则（部署后替换 sitemap 域名）
-├── sitemap.xml                 # 站点地图（部署后替换域名）
+├── robots.txt                  # 爬虫规则（Sitemap 指向 game.axiom.qzz.io）
+├── sitemap.xml                 # 站点地图（game.axiom.qzz.io）
 ├── site.webmanifest            # PWA 清单：名称、主题色、图标
 ├── package.json                # 仅包含 dev / start / test 脚本，无任何依赖
 ├── .gitignore
@@ -307,7 +312,7 @@ export function createGame(ctx) {
 - **展示字体缺字**：站点只内嵌了用到的约 800 个字符（97 KB）。新增中文文案后若标题出现回退字体，可执行 `python3 scripts/subset-font.py --source <得意黑完整字体>` 重新生成（需 `pip install fonttools brotli`），详见 `assets/fonts/README.md`。
 - **替换社交封面**：直接替换 `assets/og-cover.png`（建议保持 1200×630）。
 - **调整缓存策略**：修改 `_headers`；因为 CSS / JS 文件名不带哈希，默认采用 `max-age=0, must-revalidate`，保证部署后立即生效。
-- **部署域名**：`sitemap.xml`、`robots.txt` 与 `index.html` 的 `og:image` 使用了示例域名 / 相对路径，上线后按上文“部署后建议修改的 3 处”替换即可。
+- **部署域名**：`sitemap.xml`、`robots.txt`、`index.html` 的 `canonical` / `og:url` / `og:image` 已统一为 `https://game.axiom.qzz.io/`；更换域名时按上文“站点域名（已配置）”替换即可。
 
 ---
 
